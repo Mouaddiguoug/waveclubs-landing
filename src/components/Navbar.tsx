@@ -28,10 +28,6 @@ export function Navbar() {
           <a href="https://dashboard.waveclubs.com/login" className="btn btn-ghost">Log in</a>
           <a href="https://dashboard.waveclubs.com/signup" className="btn btn-primary">Sign up</a>
         </div>
-
-        <button className="nav-mobile-toggle" aria-label="Menu">
-          <span /><span /><span />
-        </button>
       </div>
     </nav>
   );
