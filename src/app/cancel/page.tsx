@@ -12,7 +12,7 @@ export default function CancelPage() {
         <div className="hero-bg" style={{ filter: 'hue-rotate(140deg) saturate(0.5)' }} />
         <div className="hero-grid-overlay" />
         
-        <div className="container" style={{ position: 'relative', z-index: 2 }}>
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="hero-content">
             <div className="hero-pill" style={{ background: 'rgba(240, 96, 96, 0.1)', border: '1px solid var(--accent-red)' }}>
               <span style={{ color: 'var(--accent-red)', fontWeight: 700 }}>PAYMENT CANCELLED</span>

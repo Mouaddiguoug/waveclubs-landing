@@ -12,7 +12,7 @@ export default function SuccessPage() {
         <div className="hero-bg" />
         <div className="hero-grid-overlay" />
         
-        <div className="container" style={{ position: 'relative', z-index: 2 }}>
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="hero-content">
             <div className="hero-pill" style={{ background: 'var(--accent-green-muted)', border: '1px solid var(--accent-green)' }}>
               <div className="hero-pill-dot" />
