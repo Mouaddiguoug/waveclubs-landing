@@ -28,7 +28,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    
     <html lang="en" suppressHydrationWarning>
+      <head>meta name="facebook-domain-verification" content="p86codbpo1rm5g2fhqx6tlvqncvp60" /></head>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );
