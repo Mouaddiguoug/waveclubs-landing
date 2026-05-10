@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     "surf CRM",
     "wave clubs",
   ],
+  other: {
+    "facebook-domain-verification": "p86codbpo1rm5g2fhqx6tlvqncvp60",
+  },
   openGraph: {
     title: "WaveClubs — The All-in-One Platform for Surf Businesses",
     description:
@@ -30,7 +33,6 @@ export default function RootLayout({
   return (
 
     <html lang="en" suppressHydrationWarning>
-      <head><meta name="facebook-domain-verification" content="p86codbpo1rm5g2fhqx6tlvqncvp60" /></head>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );
