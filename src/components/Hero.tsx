@@ -1,23 +1,24 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
 
+const MOBILE_BREAKPOINT = 768;
+
 export function Hero() {
+  const isDesktop = useRef(false);
+
   const scrollY = useMotionValue(0);
 
-  // Entrance values: animate from 0 → 1 on mount
   const titleEntrance = useMotionValue(0);
   const subtitleEntrance = useMotionValue(0);
   const ctaEntrance = useMotionValue(0);
 
-  // Scroll fade: 1 → 0 as user scrolls
   const scrollFadeTitle = useTransform(scrollY, [0, 30], [1, 0]);
-  const scrollFadeSubtitle = useTransform(scrollY, [20, 50], [1, 0]);
+  const scrollFadeSubtitle = useTransform(scrollY, [25, 50], [1, 0]);
   const scrollFadeCta = useTransform(scrollY, [25, 50], [1, 0]);
 
-  // Combined: entrance * scroll — both must be non-zero to show
   const titleOpacity = useTransform([titleEntrance, scrollFadeTitle], ([e, s]) => (e as number) * (s as number));
   const subtitleOpacity = useTransform([subtitleEntrance, scrollFadeSubtitle], ([e, s]) => (e as number) * (s as number));
   const ctaOpacity = useTransform([ctaEntrance, scrollFadeCta], ([e, s]) => (e as number) * (s as number));
@@ -28,11 +29,20 @@ export function Hero() {
   const imageY = useTransform(scrollY, [0, 700], [0, -200]);
 
   useEffect(() => {
-    // Window scroll → scrollY motion value
+    isDesktop.current = window.innerWidth > MOBILE_BREAKPOINT;
+
+    // On mobile: set everything to fully visible immediately, no scroll tracking
+    if (!isDesktop.current) {
+      titleEntrance.set(1);
+      subtitleEntrance.set(1);
+      ctaEntrance.set(1);
+      return;
+    }
+
+    // Desktop: scroll-driven animations + staggered entrance
     const onScroll = () => scrollY.set(window.scrollY);
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // Entrance animations
     animate(titleEntrance, 1, { duration: 0.7, delay: 0.1, ease: 'easeOut' });
     animate(subtitleEntrance, 1, { duration: 0.7, delay: 0.25, ease: 'easeOut' });
     animate(ctaEntrance, 1, { duration: 0.7, delay: 0.4, ease: 'easeOut' });
