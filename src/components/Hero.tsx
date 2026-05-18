@@ -77,8 +77,7 @@ export function Hero() {
             className="hero-title"
             style={{ opacity: titleOpacity, y: titleY }}
           >
-            Run Your Surf Business<br />
-            <span className="gradient-text">Like a Pro</span>
+            Run Your Surf Business<br />Like a Pro
           </motion.h1>
 
           <motion.p
