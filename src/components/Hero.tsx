@@ -68,9 +68,6 @@ export function Hero() {
       <div className="container">
         <div className="hero-content">
           <div className="hero-pill">
-            <span className="hero-pill-dot" />
-            <span>Now with WhatsApp &amp; Instagram Automation</span>
-            <span className="hero-pill-label">New</span>
           </div>
 
           <motion.h1
